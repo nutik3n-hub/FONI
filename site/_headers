@@ -1,5 +1,0 @@
-/packs/*
-  Cache-Control: public, max-age=604800
-/shared/store.json
-  Cache-Control: public, max-age=300
-  Access-Control-Allow-Origin: *
