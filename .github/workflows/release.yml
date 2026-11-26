@@ -28,12 +28,15 @@ jobs:
       - run: npm test
       - run: npm run ${{ matrix.script }}
         env:
-          # Signature (facultatif) : renseigne ces secrets dans GitHub pour supprimer les avertissements Gatekeeper / SmartScreen
-          CSC_LINK: ${{ secrets.CSC_LINK }}
-          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          # pas de signature de code pour l'instant (certificat payant) : on la désactive explicitement
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # le nom de la release vient de la version du package.json (ex. 1.0.1 -> v1.0.1) : marche aussi avec le bouton « Run workflow »
+      - id: ver
+        shell: bash
+        run: echo "tag=v$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - uses: softprops/action-gh-release@v2
-        if: startsWith(github.ref, 'refs/tags/')
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
           files: |
             dist/*.dmg
             dist/*.exe
