@@ -4,8 +4,8 @@
 window.FONI_SITE = {
   version: '1.0.1',
   downloads: {
-    macArm: '',     // ex. 'https://github.com/TON-COMPTE/foni/releases/latest/download/FONI-1.0.0-mac-arm64.dmg'
-    macIntel: '',   // ex. '.../FONI-1.0.0-mac-x64.dmg'
-    windows: ''     // ex. '.../FONI-1.0.0-win-x64.exe'
+    macArm: 'https://github.com/nutik3n-hub/FONI/releases/download/v1.0.1/FONI-1.0.1-mac-arm64.dmg',     // ex. 'https://github.com/TON-COMPTE/foni/releases/latest/download/FONI-1.0.0-mac-arm64.dmg'
+    macIntel: 'https://github.com/nutik3n-hub/FONI/releases/download/v1.0.1/FONI-1.0.1-mac-x64.dmg',   // ex. '.../FONI-1.0.0-mac-x64.dmg'
+    windows: 'https://github.com/nutik3n-hub/FONI/releases/download/v1.0.1/FONI-1.0.1-win-x64.exe'     // ex. '.../FONI-1.0.0-win-x64.exe'
   }
 };
