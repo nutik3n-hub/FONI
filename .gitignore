@@ -1,0 +1,12 @@
+node_modules/
+dist/
+app/packs/
+app/shared/
+site/packs/
+site/shared/
+build/masters/
+build/*.log
+build/sheet_adult.png
+__pycache__/
+*.pyc
+.DS_Store

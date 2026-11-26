@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0"><canvas id="c" width="700" height="260"></canvas>
+<script src="../shared/catalog.js"></script><script src="../shared/dog-renderer.js"></script><script src="../shared/brain.js"></script><script src="../shared/sprite-dog.js"></script><script src="../shared/fx-assets.js"></script><script src="../shared/scene.js"></script>
+<script src="../packs/index.js"></script>
+<script>
+window.__r = { bad: 0, frames: 0, firstReady: null, drawnWhileLoading: 0, clips: {} };
+const ctx = document.getElementById('c').getContext('2d');
+const s = TT.scene.create({ config: { breed: 'golden', color: 'caramel', age: 'adult', name: 'FONI', look: 'real', basket: 'wicker', bowl: 'red', toy: 'tennis', size: 1.3 }, width: 700, height: 260, floorY: 238, demo: false });
+let last = performance.now(), t0 = last;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; const el = (now - t0) / 1000;
+  if (el > 3 && el < 3.1) s.act('sit', {}); if (el > 6 && el < 6.1) s.act('sleep', {}); if (el > 14 && el < 14.1) s.act('ball', {});
+  s.update(dt, { userIdle: 0 }); ctx.clearRect(0, 0, 700, 260); s.draw(ctx);
+  const d = s.dog, p = d.pack, c = d.cur;
+  window.__r.frames++;
+  if (c) { window.__r.clips[c.name] = (window.__r.clips[c.name] || 0) + 1; if (!TT.sprite.clipReady(p, c.name)) { if (d.loading()) window.__r.loadingFrames = (window.__r.loadingFrames || 0) + 1; else { window.__r.bad++; (window.__r.badNames = window.__r.badNames || {})[c.name] = 1; } } if (window.__r.firstReady == null && !d.loading()) window.__r.firstReady = el; }
+  if (el < 30) requestAnimationFrame(loop); else window.__done = true;
+}
+requestAnimationFrame(loop);
+</script>
