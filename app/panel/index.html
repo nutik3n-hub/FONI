@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FONI</title>
+<link rel="stylesheet" href="../shared/ui.css">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div class="drag"></div>
+<main class="wrap">
+  <aside class="left">
+    <div class="brand"><img class="logo-img" src="../shared/foni-mark.png" alt="FONI" width="48" height="48"><div><h1 id="title">FONI</h1><p id="subtitle"></p></div></div>
+    <div class="stage" id="stage"><div class="wall"></div><div class="floor"></div></div>
+    <div id="status" class="status"></div>
+    <div id="actions" class="actions"></div>
+    <div id="rest" class="rest" hidden></div>
+  </aside>
+  <section class="right">
+    <div class="deco" id="deco">
+      <h2>Sa déco</h2>
+      <p class="tt-hint">Choisis le style de chaque objet, puis clique sur « Appliquer les modifications » : ça change sur ton écran. Tu peux aussi déplacer le panier et les gamelles directement à la souris (clic maintenu, puis glisser).</p>
+      <div class="sizebox">
+        <div class="sz-h"><b>Taille</b><span id="szLabel"></span></div>
+        <input type="range" id="szRange" step="0.05" aria-label="Taille du chien et de ses objets">
+        <div class="sz-p" id="szPresets"></div>
+        <p class="tt-hint">Elle change la taille du chien <em>et</em> de ses objets : assez grands pour bien les voir, assez petits pour ne pas gêner. « Standard » est le bon compromis.</p>
+      </div>
+      <div class="cats" id="cats" role="tablist" aria-label="Objets"></div>
+      <div class="tiles" id="tiles" role="tabpanel"></div>
+    </div>
+    <div class="news" id="news">
+      <div class="news-h"><h2>Nouveautés</h2><button id="newsBtn" class="tt-btn tt-ghost" type="button">Vérifier</button></div>
+      <div id="updBanner" class="upd" hidden></div>
+      <div id="newsList" class="news-list"></div>
+      <p id="newsMsg" class="tt-hint"></p>
+    </div>
+    <details class="more" id="more"><summary>Son nom, son pelage, son collier…</summary><div id="form"></div></details>
+    <div id="codeBox" class="codebox">
+      <label for="code">Tu as un code depuis le site ?</label>
+      <div class="coderow"><input id="code" class="tt-input" placeholder="TT1.…" autocomplete="off" spellcheck="false"><button id="codeBtn" class="tt-btn tt-ghost" type="button">Utiliser</button></div>
+      <p id="codeMsg" class="tt-hint"></p>
+    </div>
+  </section>
+  <div id="applybar" class="applybar" hidden>
+    <span id="applyMsg">Modifications pas encore appliquées</span>
+    <button id="cancelBtn" class="tt-btn tt-ghost" type="button">Annuler</button>
+    <button id="applyBtn" class="tt-btn tt-accent" type="button">Appliquer les modifications</button>
+  </div>
+</main>
+<div id="modal" class="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="mTitle"><h2 id="mTitle"></h2><p id="mText"></p><div class="mbtns"><button id="mCancel" class="tt-btn tt-ghost" type="button">Annuler</button><button id="mOk" class="tt-btn tt-danger" type="button"></button></div></div></div>
+<div id="toast" class="toast" hidden></div>
+<script src="../shared/catalog.js"></script>
+<script src="../shared/dog-renderer.js"></script>
+<script src="../shared/brain.js"></script>
+<script src="../shared/sprite-dog.js"></script>
+<script src="../packs/index.js"></script>
+<script src="../shared/fx-assets.js"></script><script src="../shared/scene.js"></script>
+<script src="../shared/dock.js"></script>
+<script src="../shared/stage.js"></script>
+<script src="../shared/configurator.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>
